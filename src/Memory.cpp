@@ -49,7 +49,7 @@ Memory::Memory(Cartridge* pCartridge)
     m_bBootromGGLoaded = false;
     m_MediaSlot = CartridgeSlot;
     m_DesiredMediaSlot = CartridgeSlot;
-    m_StoredMediaSlot = ExpansionSlot;
+    m_StoredMediaSlot = CartridgeSlot;
     m_bGameGear = false;
     m_iBootromBankCountSMS = 1;
     m_iBootromBankCountGG = 1;
@@ -200,7 +200,6 @@ void Memory::LoadState(std::istream& stream, int version)
 
         m_MediaSlot = ValidateMediaSlot(mediaSlot, m_MediaSlot);
         m_DesiredMediaSlot = ValidateMediaSlot(desiredMediaSlot, m_DesiredMediaSlot);
-        m_StoredMediaSlot = ValidateMediaSlot(storedMediaSlot, m_StoredMediaSlot);
 
         if (oldSlot != m_MediaSlot)
             ResetDisassemblerRecords();
